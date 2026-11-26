@@ -21,3 +21,42 @@ grid_4 = [
     ["X", "O", "O"],
     ["O", "X", "X"]
 ]
+
+def display_grid(grid):
+    for i in range(len(grid)):
+        print(f" {grid[i][0]} | {grid[i][1]} | {grid[i][2]} ")
+        if i < (len(grid)-1):
+            print("---+---+---")
+
+def check_rows(grid):
+    for row in grid:
+        if row[0] == row[1] and row[2] == row[0] != " ":
+            return row[0]
+    return None
+
+def check_columns(grid):
+    for col in range(3):
+        if grid[0][col] == grid[1][col] == grid[2][col] == grid[0][col] == " ":
+            return grid[0][col]
+    return None
+
+def check_diagonals(grid):
+    if grid[0][0] == grid[1][1] == grid[2][2] and grid[0][0] != " ":
+        return grid[0][0]
+    if grid[0][2] == grid[1][1] == grid[2][0] and grid[0][2] != " ":
+        return grid[0][2]
+    return None
+
+
+def determine_winner(grid):
+    winner = check_rows(grid) or check_columns(grid) or check_diagonals(grid)
+    if winner:
+        return f"Winner: {winner}"
+    is_full = True
+    for row in grid:
+        if " " in row:
+            is_full = False
+            break
+    if is_full:
+        return "Tie!"
+    return "Game in progress"
